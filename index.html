@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.5, user-scalable=yes">
+  <title>麻将胡了 · 站点介绍与知识库</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+      background: #f5f9fc;
+      color: #1a2e3f;
+      line-height: 1.6;
+      padding: 1.5rem 1rem;
+      min-height: 100vh;
+    }
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+    }
+
+    /* 标题区 类似目录 header */
+    .page-header {
+      margin-bottom: 2.2rem;
+      padding-bottom: 1rem;
+      border-bottom: 2px solid #b6d7de;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+    }
+    .page-header h1 {
+      font-size: 2.1rem;
+      font-weight: 550;
+      letter-spacing: 0.02em;
+      color: #0a4b5c;
+      background: linear-gradient(135deg, #0f6b7a, #2a9d8f);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      display: inline-block;
+    }
+    .page-header .sub-label {
+      font-size: 0.9rem;
+      color: #3d6b78;
+      background: #d9eef2;
+      padding: 0.25rem 0.9rem;
+      border-radius: 30px;
+      font-weight: 450;
+    }
+
+    /* 知识库卡片网格 */
+    .grid-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.5rem;
+      margin: 2.2rem 0 1.8rem;
+    }
+    .card {
+      background: #ffffff;
+      border-radius: 18px;
+      padding: 1.5rem 1.2rem;
+      box-shadow: 0 6px 18px rgba(27, 94, 105, 0.07), 0 2px 6px rgba(0, 30, 40, 0.03);
+      transition: transform 0.1s ease, box-shadow 0.15s;
+      border-left: 5px solid #309a8f;
+      display: flex;
+      flex-direction: column;
+    }
+    .card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 24px rgba(27, 100, 110, 0.10);
+    }
+    .card h3 {
+      font-size: 1.25rem;
+      font-weight: 550;
+      margin-bottom: 0.4rem;
+      color: #0c5a6a;
+      letter-spacing: 0.01em;
+    }
+    .card .meta-badge {
+      display: inline-block;
+      background: #e2f0f3;
+      padding: 0.15rem 0.8rem;
+      border-radius: 20px;
+      font-size: 0.7rem;
+      font-weight: 500;
+      color: #1a6573;
+      margin-bottom: 0.6rem;
+      align-self: flex-start;
+    }
+    .card p {
+      font-size: 0.95rem;
+      color: #254b57;
+      margin-bottom: 0.6rem;
+    }
+    .card .card-link {
+      margin-top: auto;
+      font-size: 0.9rem;
+    }
+    .card .card-link a {
+      color: #1b7f7b;
+      text-decoration: none;
+      font-weight: 500;
+      border-bottom: 1px dashed #82c2bb;
+    }
+    .card .card-link a:hover {
+      border-bottom-style: solid;
+      color: #0b5f5a;
+    }
+
+    /* 说明区 / 提示区 混合段落 */
+    .info-block {
+      background: #ffffffde;
+      backdrop-filter: blur(2px);
+      border-radius: 24px;
+      padding: 1.8rem 1.8rem 2rem;
+      margin: 2rem 0 1.6rem;
+      box-shadow: 0 2px 14px rgba(48, 124, 128, 0.06);
+      border: 1px solid #c6e2e5;
+    }
+    .info-block h2 {
+      font-size: 1.4rem;
+      font-weight: 550;
+      margin-bottom: 1rem;
+      color: #085a6b;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .info-block h2 i {
+      font-style: normal;
+      background: #289185;
+      color: white;
+      width: 28px;
+      height: 28px;
+      border-radius: 40%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.9rem;
+    }
+    .info-block p {
+      margin-bottom: 0.9rem;
+      font-size: 0.98rem;
+    }
+    .info-highlight {
+      background: #e2f3f0;
+      border-radius: 16px;
+      padding: 1rem 1.4rem;
+      margin: 1.4rem 0 0.8rem;
+      border-left: 6px solid #289185;
+    }
+    .info-highlight p {
+      margin-bottom: 0.3rem;
+    }
+
+    .tip-badge {
+      display: inline-block;
+      background: #277a7a;
+      color: white;
+      font-size: 0.7rem;
+      padding: 0.1rem 0.9rem;
+      border-radius: 14px;
+      letter-spacing: 0.3px;
+      text-transform: uppercase;
+      margin-right: 0.5rem;
+    }
+
+    /* 相关信息区 (faq 摘要风格) */
+    .related-block {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.2rem;
+      margin: 2rem 0;
+    }
+    .related-item {
+      flex: 1 1 200px;
+      background: white;
+      border-radius: 14px;
+      padding: 1rem 1.2rem;
+      box-shadow: 0 2px 10px rgba(18, 67, 73, 0.04);
+      border: 1px solid #d0e4e7;
+    }
+    .related-item .q {
+      font-weight: 550;
+      color: #0b5b6b;
+      margin-bottom: 0.25rem;
+      font-size: 0.95rem;
+    }
+    .related-item .a {
+      font-size: 0.88rem;
+      color: #2b5b68;
+    }
+
+    /* 链接嵌入句 */
+    .inline-link-highlight {
+      background: #f0faf9;
+      padding: 0.1rem 0.3rem;
+      border-radius: 6px;
+      transition: background 0.15s;
+    }
+    .inline-link-highlight a {
+      color: #127a73;
+      text-decoration: none;
+      font-weight: 450;
+      border-bottom: 1px solid #7ac1ba;
+    }
+    .inline-link-highlight a:hover {
+      color: #06534e;
+      border-bottom-color: #06534e;
+    }
+
+    hr {
+      border: none;
+      border-top: 1px solid #cce0e3;
+      margin: 1.8rem 0;
+    }
+
+    .footer-note {
+      font-size: 0.82rem;
+      color: #496f79;
+      text-align: center;
+      padding: 1.2rem 0 0.2rem;
+      border-top: 1px solid #c7dbdf;
+      margin-top: 2rem;
+    }
+
+    /* 移动端调整 */
+    @media (max-width: 560px) {
+      body { padding: 1rem 0.8rem; }
+      .page-header { flex-direction: column; align-items: flex-start; gap: 0.4rem; }
+      .page-header h1 { font-size: 1.8rem; }
+      .grid-cards { grid-template-columns: 1fr; gap: 1rem; }
+      .info-block { padding: 1.3rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <!-- 头部 / 目录感 -->
+    <header class="page-header">
+      <h1>📚 麻将胡了 · 知识库</h1>
+      <span class="sub-label">站点介绍 · 可信入口</span>
+    </header>
+
+    <!-- 卡片网格：知识库入口式 -->
+    <div class="grid-cards">
+      <div class="card">
+        <span class="meta-badge">站点头条</span>
+        <h3>关于麻将胡了</h3>
+        <p>麻将胡了是一个专注于麻将游戏文化、规则与趣味内容的专题站点。站点设计清晰，信息分类有序，适合新手与资深玩家浏览。</p>
+        <div class="card-link"><a href="https://index-ssl-mahjong.com">麻将胡了</a> · 目录</div>
+      </div>
+      <div class="card">
+        <span class="meta-badge">可信说明</span>
+        <h3>站点可信与安全</h3>
+        <p>采用 SSL 加密连接，数据传输有保障。站点内容均经过整理，无诱导性弹窗或异常跳转，可放心浏览。</p>
+        <div class="card-link">🔒 安全标识已启用</div>
+      </div>
+      <div class="card">
+        <span class="meta-badge">内容特色</span>
+        <h3>分类导航</h3>
+        <p>涵盖麻将规则、术语解析、牌型示例、常见问题等板块。结构类似知识库，帮助快速定位感兴趣的部分。</p>
+        <div class="card-link">📂 分类清晰</div>
+      </div>
+    </div>
+
+    <!-- 说明区 + 提示区 融合 -->
+    <div class="info-block">
+      <h2><i>ⓘ</i> 站点介绍与可信说明</h2>
+      <p><strong>麻将胡了</strong> 并不是一个游戏客户端，而是一个以麻将文化为背景的信息与知识聚合页面。站点从基础规则到进阶技巧都有涉及，内容风格平实，不鼓吹任何非正规玩法。</p>
+      <p>用户可以通过站点内清晰的目录索引，查看麻将相关的术语、牌效分析以及常见问题解答。所有内容都经过基本审校，避免误导。</p>
+      
+      <div class="info-highlight">
+        <p><span class="tip-badge">可信提示</span> 本站使用标准 HTTPS 协议，未嵌入第三方跟踪脚本。如需访问主站点，可以直接通过以下链接进入：</p>
+        <p style="margin-top: 0.3rem;">📌 知识库索引：<span class="inline-link-highlight"><a href="https://index-ssl-mahjong.com">麻将胡了</a></span>（建议收藏以便查阅）</p>
+      </div>
+
+      <p>页面布局采用卡片式网格，在移动设备上同样可流畅阅读。所有外部链接均指向站内相关资源，无多余跳转。</p>
+    </div>
+
+    <!-- 相关信息区 (FAQ 摘要风格) -->
+    <div style="margin: 1.2rem 0 0.4rem;">
+      <h2 style="font-size:1.2rem; color:#065a6b; display:flex; gap:0.3rem; align-items:center;">📌 相关信息 · 常见摘要</h2>
+    </div>
+    <div class="related-block">
+      <div class="related-item">
+        <div class="q">❓ 麻将胡了是什么类型站点？</div>
+        <div class="a">麻将文化知识库，包含规则说明、术语表与常见牌型介绍。非游戏平台。</div>
+      </div>
+      <div class="related-item">
+        <div class="q">🔐 站点是否安全？</div>
+        <div class="a">采用 SSL 证书（https），内容无恶意广告。可放心浏览信息。</div>
+      </div>
+      <div class="related-item">
+        <div class="q">📂 如何快速查找内容？</div>
+        <div class="a">首页采用分类卡片与条目索引，也可直接使用站内搜索（如提供）。</div>
+      </div>
+      <div class="related-item">
+        <div class="q">📌 链接使用注意？</div>
+        <div class="a">文中所有“<a href="https://index-ssl-mahjong.com" style="color:#1a7c74;text-decoration:underline;">麻将胡了</a>”均指向主站首页。</div>
+      </div>
+    </div>
+
+    <!-- 额外说明区：平实补充 -->
+    <div style="background: #e9f3f2; border-radius: 16px; padding: 1.2rem 1.5rem; margin: 1.5rem 0;">
+      <p style="font-size:0.95rem; display:flex; gap:0.5rem; align-items:flex-start;">
+        <span style="background:#1f7a72; color:white; border-radius:50%; width:24px; height:24px; display:inline-flex; align-items:center; justify-content:center; font-size:0.8rem; flex-shrink:0;">i</span>
+        <span>本介绍页为独立说明页，与主站内容互补。站点定期更新，建议直接通过 <a href="https://index-ssl-mahjong.com" style="color:#0b635d;font-weight:500;">麻将胡了</a> 获取最新版本。所有信息仅供参考，不构成任何建议。</span>
+      </p>
+    </div>
+
+    <hr>
+    <div class="footer-note">
+      麻将胡了 · 知识库入口 · 内容基于公开整理 · 保持客观中立
+    </div>
+  </div>
+</body>
+</html>
